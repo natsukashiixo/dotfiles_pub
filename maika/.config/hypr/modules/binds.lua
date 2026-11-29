@@ -30,6 +30,9 @@ hl.bind("SUPER + R", hl.dsp.exec_cmd("killall rofi || rofi -show drun -theme ~/.
 hl.bind("SUPER + XF86Launch6", hl.dsp.exec_cmd("killall rofi || rofi -show drun -theme ~/.config/rofi/global/custom.rasi"), { release = true })
 
 -- below needs a wrapper to make sure that mousenav is automatically set up when activated and then restores previous profile when exited
+-- the home button roller from the keyboard (hjkl/arrows, Enter, Esc, q inside); repo path until it's installed
+hl.bind("SUPER + Tab", hl.dsp.exec_cmd("~/Projects/hyprtv-homebutton-roller/hyprtv-roller toggle"), { release = true })
+
 hl.bind("SUPER + W", hl.dsp.exec_cmd("toggle_waybar"), { release = true })
 hl.bind("SUPER + XF86Launch7", hl.dsp.exec_cmd("toggle_waybar"), { release = true })
 
