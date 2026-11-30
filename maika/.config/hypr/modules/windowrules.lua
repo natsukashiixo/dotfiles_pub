@@ -74,3 +74,37 @@ hl.window_rule({
     match    = { float = false },
     rounding = 0,
 })
+
+-- 2026-11-29: a border (theme colours) only around the polkit password dialog.
+hl.window_rule({ name = "Polkit_Border", match = { class = "hyprpolkitagent" }, border_size = 2 })
+
+-- 2026-11-29: the polkit password dialog over the fullscreen apps (the updater runs pkexec):
+-- floating (so HTPC_Fullscreen_Tiled leaves it alone), pinned (drawn above the fullscreen
+-- window, on every workspace), keeps focus so the OSK types into it, no slide-in.
+-- In the top half of the screen (the OSK takes the bottom half): 80% wide, 430 px tall at y = 3% (ends ~462; the OSK top is y=476 in password mode).
+-- size matches ~/.config/hyprpolkitagent/hyprpolkitagent.conf (1536x430 on 1080p).
+hl.window_rule({
+    name              = "Polkit_Dialog",
+    match             = { class = "^(hyprpolkitagent)$" },
+    float             = true,
+    size              = { 1536, 430 },
+    move              = { "monitor_w*0.1", "monitor_h*0.03" },
+    pin               = true,
+    stay_focused      = true,
+    focus_on_activate = true,
+    no_anim           = true,
+})
+
+-- The KDE agent (fallback, and for comparison). Class unconfirmed until hyprctl clients shows it;
+-- no size, as its dialog has a fixed layout (bigger only with QT_SCALE_FACTOR).
+hl.window_rule({
+    name              = "Polkit_KDE_Dialog",
+    match             = { class = "^(org\\.kde\\.polkit-kde-authentication-agent-1)$" },
+    float             = true,
+    center            = true,
+    pin               = true,
+    stay_focused      = true,
+    focus_on_activate = true,
+    no_anim           = true,
+    border_size       = 2,
+})

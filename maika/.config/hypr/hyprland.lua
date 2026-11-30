@@ -12,6 +12,7 @@ require("modules.autostart")    -- was imports/autostart.conf
 require("modules.input")        -- was imports/input.conf
 require("modules.cursor")       -- was imports/cursor.conf
 require("modules.general")      -- was imports/general.conf
+require("modules.theme")        -- border colours from the shared TV theme (hyprtv-theme-sync)
 require("modules.misc")         -- was imports/misc.conf
 require("modules.decorations")  -- was imports/decorations.conf
 require("modules.animations")   -- was imports/animations.conf
