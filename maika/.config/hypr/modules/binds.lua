@@ -24,18 +24,14 @@ hl.bind("SUPER + down", hl.dsp.exec_cmd("swayosd-client --output-volume -5"))
 hl.bind("Print", hl.dsp.exec_cmd("grim -o ~/Pictures/screenshots/capture_$(date '+%Y-%m-%d_%H-%M-%S').png && notify-send \"Screenshot saved to default folder\""))
 -- hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("~/.config/scripts/screenshot_custom"))
 
--- 2026-11-29: our own launcher (hyprtv-launcher) instead of rofi; rofi stays installed. was: killall rofi || rofi -show drun -theme ~/.config/rofi/global/custom.rasi
-hl.bind("SUPER + R", hl.dsp.exec_cmd("~/Projects/hyprtv-repo/hyprtv-launcher/hyprtv-launcher toggle --source keyboard"), { release = true })
+-- 2026-11-29: our own launcher (hyprtv-launcher) instead of rofi
+hl.bind("SUPER + R", hl.dsp.exec_cmd("hyprtv-launcher toggle --source keyboard"), { release = true })
 -- F13-F16 are sent by the controller (antimicrox profile) so a press without GUIDE never reaches the app (ISSUES I39).
 -- xkb maps F13-F16 to the keysyms XF86Tools and XF86Launch5-7, so those names are bound (hyprlang used code:191-194).
-hl.bind("SUPER + XF86Launch6", hl.dsp.exec_cmd("~/Projects/hyprtv-repo/hyprtv-launcher/hyprtv-launcher toggle --source pad"), { release = true })
+hl.bind("SUPER + XF86Launch6", hl.dsp.exec_cmd("hyprtv-launcher toggle --source pad"), { release = true })
 
--- below needs a wrapper to make sure that mousenav is automatically set up when activated and then restores previous profile when exited
 -- the home button roller from the keyboard (hjkl/arrows, Enter, Esc, q inside); repo path until it's installed
-hl.bind("SUPER + Tab", hl.dsp.exec_cmd("~/Projects/hyprtv-repo/hyprtv-roller/hyprtv-roller toggle"), { release = true })
-
--- hl.bind("SUPER + W", hl.dsp.exec_cmd("toggle_waybar"), { release = true })
--- hl.bind("SUPER + XF86Launch7", hl.dsp.exec_cmd("toggle_waybar"), { release = true })
+hl.bind("SUPER + Tab", hl.dsp.exec_cmd("hyprtv-roller toggle"), { release = true })
 
 -- uncreachable from controller atm
 -- the gdbus command is used to reset the controller to generic config
@@ -44,7 +40,7 @@ hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + XF86Launch5", hl.dsp.window.close())
 -- SUPER + SHIFT + S: the focused window gets the generic set until it closes (again: off). the daemon remembers it,
 -- so it survives switching away and back; without the daemon the gdbus call sets it directly.
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("antimicrox-hyprdaemon override || gdbus call --session --dest io.github.antimicrox --object-path /InputDevice/0 --method io.github.antimicrox.InputDevice.setActiveSetNumber 0"))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprtv-controller-daemon override || gdbus call --session --dest io.github.antimicrox --object-path /InputDevice/0 --method io.github.antimicrox.InputDevice.setActiveSetNumber 0"))
 
 -- fullscreen/floating stuff
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ action = "toggle" }))

@@ -26,14 +26,6 @@ float_title("Open-File_Float", "Open File")
 float_title("Branch-Dialog_Float", "branchdialog")
 float_class("LXAppearance_Float", "Lxappearance")
 
-hl.window_rule({
-    name      = "Rofi_Centered_No_Anim",
-    match     = { class = "Rofi" },
-    float     = true,
-    animation = "none", -- VERIFY: if configerrors rejects this, use `no_anim = true` instead
-    center    = true,
-})
-
 float_class("File-Roller_Float", "file-roller")
 float_title("Picture-in-Picture_Float", "^(Picture-in-Picture)$")
 
