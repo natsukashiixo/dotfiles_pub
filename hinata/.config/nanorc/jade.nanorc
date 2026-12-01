@@ -26,8 +26,8 @@ color cyan "('[^']*')|(\"[^\"]*\")"
 # Parenthesis, commas, equals
 icolor green "\(" "\)" "\," "\="
 # Comments, dashes and spaces
-color blue "\s+(//.*)"
-color blue start="/\*" end="\*/"
+color green "\s+(//.*)"
+color green start="/\*" end="\*/"
 color white "^\s*(\-)"
 color ,green "[[:space:]]+$"
 # Unbuffered comments
@@ -40,6 +40,6 @@ color yellow "<([^!].*)>"
 # Pipes
 color yellow,magenta "\|"
 # Doctype
-color brightblack "^\s*(doctype)(.*)"
+color green "^\s*(doctype)(.*)"
 # Links
 icolor brightgreen "https?:\/\/(www\.)?[a-zA-Z0-9@%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)" "_blank"

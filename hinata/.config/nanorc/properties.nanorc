@@ -3,4 +3,4 @@ syntax "properties" "\.properties$"
 icolor green "^[^:=]+[:=]"
 
 # comments
-icolor blue "([[:space:]])*[#!].*$"
+icolor green "([[:space:]])*[#!].*$"

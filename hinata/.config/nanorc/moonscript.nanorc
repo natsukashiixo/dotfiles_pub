@@ -51,4 +51,4 @@ color green,red "(;$|[[:space:]]+$)"
 color brightyellow start="\"" end="\""
 color brightyellow start="\'" end="\'"
 #comment
-color blue "--.*"
+color green "--.*"

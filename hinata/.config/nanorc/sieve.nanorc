@@ -177,7 +177,7 @@ icolor brightmagenta "\<[0-9]+[KMG]?\>"
 #-----------------------------#
 
 ##comment
-color blue "\#.*"
+color green "\#.*"
 
 #-----------------------------#
 

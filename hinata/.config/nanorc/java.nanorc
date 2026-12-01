@@ -10,8 +10,8 @@ color cyan "\<(abstract|class|extends|final|implements|import|instanceof|interfa
 color red ""[^"]*""
 color yellow "\<(true|false|null)\>"
 icolor yellow "\b(([1-9][0-9]+)|0+)\.[0-9]+\b" "\b[1-9][0-9]*\b" "\b0[0-7]*\b" "\b0x[1-9a-f][0-9a-f]*\b"
-color blue "//.*"
-color blue start="^\s*/\*" end="\*/"
+color green "//.*"
+color green start="^\s*/\*" end="\*/"
 color brightblue start="/\*\*" end="\*/"
 
 # Highlighting for javadoc stuff

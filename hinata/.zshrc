@@ -1,14 +1,18 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
-# move zshdump out of home folder
-export ZSH_COMPDUMP=$ZSH/cache/.zcompdump-$HOST
+# XDG env vars (also loaded by systemd for the desktop session; sourced here for ssh/tty shells)
+[ -f "$HOME/.config/environment.d/xdg-ninja.conf" ] && { set -a; source "$HOME/.config/environment.d/xdg-ninja.conf"; set +a; }
+
+# keep zsh's compdump and history out of $HOME
+export ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump-$HOST-$ZSH_VERSION"
+export HISTFILE="$XDG_STATE_HOME/zsh/history"
 
 #Add Rust Path
-export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$CARGO_HOME/bin:$PATH"
 
 # Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+export ZSH="$XDG_DATA_HOME/oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -122,6 +126,7 @@ alias lla='lsd -la'
 alias ifconfig="echo 'did you mean ip -br a?' ; ip -br a"
 alias ipaddr="ip -color -br a"
 alias ff="fastfetch"
+alias wget='wget --hsts-file="$XDG_DATA_HOME/wget-hsts"'
 alias py="$(command -v python3 || command -v python)"
 alias unfuckscreens="ddcutil --display 1 setvcp 10 100 && ddcutil --display 2 setvcp 10 100"
 alias hyprlockrestart="hyprctl --instance 0 eval 'hl.clear_crashed_lockscreen()'"
@@ -231,7 +236,7 @@ export NNMODELS="/mnt/raid/imagegen/ComfyUI/models/"
 [ -f "$HOME/.secrets" ] && source "$HOME/.secrets"
 
 # Created by `pipx` on 2024-08-08 22:05:56
-export PATH="$PATH:/home/ntsu/.local/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/appimages"
 
 ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
