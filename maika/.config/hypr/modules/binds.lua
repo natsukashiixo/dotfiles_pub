@@ -26,7 +26,8 @@ hl.bind("Print", hl.dsp.exec_cmd("grim -o ~/Pictures/screenshots/capture_$(date 
 
 -- 2026-11-29: our own launcher (hyprtv-launcher) instead of rofi
 hl.bind("SUPER + R", hl.dsp.exec_cmd("hyprtv-launcher toggle --source keyboard"), { release = true })
--- F13-F16 are sent by the controller (antimicrox profile) so a press without GUIDE never reaches the app (ISSUES I39).
+-- F13-F16 are sent by the controller (antimicrox profile), keys no app uses (ISSUES I39). GUIDE sends nothing since the
+-- go-live (2026-12-02), so the SUPER binds for them only work if something else holds SUPER.
 -- xkb maps F13-F16 to the keysyms XF86Tools and XF86Launch5-7, so those names are bound (hyprlang used code:191-194).
 hl.bind("SUPER + XF86Launch6", hl.dsp.exec_cmd("hyprtv-launcher toggle --source pad"), { release = true })
 
