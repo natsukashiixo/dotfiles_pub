@@ -130,6 +130,8 @@ alias wget='wget --hsts-file="$XDG_DATA_HOME/wget-hsts"'
 alias py="$(command -v python3 || command -v python)"
 alias unfuckscreens="ddcutil --display 1 setvcp 10 100 && ddcutil --display 2 setvcp 10 100"
 alias hyprlockrestart="hyprctl --instance 0 eval 'hl.clear_crashed_lockscreen()'"
+# make cat into rainbow vomit
+alias cat="bat -pp"
 
 # code paths
 export RAIDROOT="/mnt/raid"
