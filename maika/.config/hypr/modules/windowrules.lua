@@ -23,6 +23,23 @@ float_class("Error_Float", "error")
 float_class("Splash_Float", "splash")
 float_class("Confirm-Reset_Float", "confirmreset")
 float_title("Open-File_Float", "Open File")
+-- 2026-12-03 ERIKA: portal file pickers (Tauri/Electron apps). Tiled, the HTPC rule below made them
+-- fullscreen, and GTK hides the header bar (Cancel/Select) of a fullscreen dialog. Pinned like the
+-- polkit dialog, so misc.on_focus_under_fullscreen doesn't hand it the fullscreen either.
+-- Apps that draw GTK's chooser in-process (Doska/Tauri: class deck-desktop) are matched by its titles.
+for name, match in pairs({
+    ["Portal-File-Chooser_Float"] = { class = "^(xdg-desktop-portal-gtk)$" },
+    ["GTK-File-Chooser_Float"]    = { title = "^(Select Folder|Select Folders|Open File|Open Files|Save File)$" },
+}) do
+    hl.window_rule({
+        name   = name,
+        match  = match,
+        float  = true,
+        pin    = true,
+        size   = { 1344, 810 },
+        center = true,
+    })
+end
 float_title("Branch-Dialog_Float", "branchdialog")
 float_class("LXAppearance_Float", "Lxappearance")
 
