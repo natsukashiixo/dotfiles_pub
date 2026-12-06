@@ -4,6 +4,9 @@
 #Add Rust Path
 export PATH="$HOME/.cargo/bin:$PATH"
 
+#ssh
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -75,10 +78,12 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
 git
-zsh-autosuggestions
 )
 
 source $ZSH/oh-my-zsh.sh
+
+# load cachyos defaults
+source /usr/share/cachyos-zsh-config/cachyos-config.zsh
 
 # User configuration
 
@@ -188,3 +193,6 @@ export PATH="$PATH:/home/ntsu/.local/bin"
 ## Completion scripts setup. Remove the following line to uninstall
 [[ -f /home/ntsu/.dart-cli-completion/zsh-config.zsh ]] && . /home/ntsu/.dart-cli-completion/zsh-config.zsh || true
 ## [/Completion]
+
+# opencode
+export PATH=/home/ntsu/.opencode/bin:$PATH
