@@ -125,6 +125,7 @@ alias ifconfig="echo 'did you mean ip -br a?' ; ip -br a"
 alias ipaddr="ip -color -br a"
 alias ff="fastfetch"
 alias py="$(command -v python3 || command -v python)"
+alias daboard="cd ~/Projects/hyprtv-repo/BOARD"
 
 #pacman helpers
 alias whichorphans="pacman -Qdtq"
