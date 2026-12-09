@@ -247,3 +247,7 @@ export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/appimages"
 
 # test importing llm stuff
 source ~/.llms
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ntsu/.local/bin:$PATH"
