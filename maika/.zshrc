@@ -80,6 +80,9 @@ plugins=(
 git
 )
 
+# warn held back packages
+~/scripts/ignore_warn.sh
+
 source $ZSH/oh-my-zsh.sh
 
 # load cachyos defaults
@@ -197,3 +200,6 @@ export PATH="$PATH:/home/ntsu/.local/bin"
 
 # opencode
 export PATH=/home/ntsu/.opencode/bin:$PATH
+
+# Added by Antigravity CLI installer
+export PATH="/home/ntsu/.local/bin:$PATH"
