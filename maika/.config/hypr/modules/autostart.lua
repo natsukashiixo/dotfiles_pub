@@ -15,7 +15,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
 
     -- antimicrox re-enabled 2026-10-25 (Option C step 2). --eventgen uinput: don't let XDG_SESSION_TYPE pick XTest (I37).
-    hl.exec_cmd("antimicrox --hidden --eventgen uinput --profile ~/.config/antimicrox/generic.gamecontroller.amgp")
+    -- 2026-12-11: now started by antimicrox.service (systemctl --user, same args) so the controller daemon's
+    -- desync auto-restart reaches the running instance. Don't re-enable here or every press fires twice.
+    -- hl.exec_cmd("antimicrox --hidden --eventgen uinput --profile ~/.config/antimicrox/generic.gamecontroller.amgp")
 
     -- this is kind of brittle and might also not be needed since TVs generally only have 1 monitor
     hl.exec_cmd("xrandr --output $(hyprctl monitors -j | jq -r '.[0] | .name') --primary")
