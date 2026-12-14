@@ -6,10 +6,12 @@ visiblePlugin=stereo_tools#0
 
 [StreamOutputs]
 outputDevice=alsa_output.pci-0000_12_00.6.analog-stereo
+plugins=equalizer#0
 visiblePage=pluginsPage
+visiblePlugin=equalizer#0
 
 [Window]
-visiblePage=inputPage
-visiblePipeWirePage=clientsPage
+height=896
+visiblePage=pwPage
 visiblePresetSheetPage=autoloadingPage
-width=400
+width=1315
