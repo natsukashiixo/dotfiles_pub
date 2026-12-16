@@ -33,6 +33,10 @@ hl.bind("SUPER + XF86Launch6", hl.dsp.exec_cmd("hyprtv-launcher toggle --source 
 
 -- the home button roller from the keyboard (hjkl/arrows, Enter, Esc, q inside); repo path until it's installed
 hl.bind("SUPER + Tab", hl.dsp.exec_cmd("hyprtv-roller toggle"), { release = true })
+hl.bind("CTRL + ALT + space", hl.dsp.exec_cmd("hyprtv-roller toggle"), { release = true })
+
+-- on-screen keyboard (hyprtv-osk, its own project) toggle from the keyboard
+hl.bind("SUPER + K", hl.dsp.exec_cmd("hyprtv-osk toggle"), { release = true })
 
 -- uncreachable from controller atm
 -- the gdbus command is used to reset the controller to generic config
