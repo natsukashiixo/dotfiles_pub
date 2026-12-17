@@ -1,0 +1,2 @@
+# Disable close-confirmation prompt so controller/WM close never traps navigation (dot-11)
+confirm-close-surface = false
