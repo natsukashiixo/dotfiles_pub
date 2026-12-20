@@ -251,3 +251,11 @@ source ~/.llms
 
 # Added by Antigravity CLI installer
 export PATH="/home/ntsu/.local/bin:$PATH"
+
+#stops tmux mouse bullshit but shadows ssh so idk if i like it
+#ssh() {
+#  command ssh "$@"
+#  local rc=$?
+#  [[ -t 1 ]] && printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+#  return $rc
+#}
