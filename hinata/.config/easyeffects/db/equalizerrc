@@ -175,6 +175,7 @@ band9Frequency=156.3794908219932
 band9Q=4.650449464127275
 
 [soe][Equalizer#0]
+bypass=true
 inputGain=-4.7
 numBands=12
 

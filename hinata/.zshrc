@@ -234,8 +234,8 @@ shuterr() {
 export ZSHCONF="$HOME/.zshrc"
 export NNMODELS="/mnt/raid/imagegen/ComfyUI/models/"
 
-# test secrets handling
-[ -f "$HOME/.secrets" ] && source "$HOME/.secrets"
+# import keys
+[ -d "$HOME/.secrets" ] && source "$HOME/.secrets/civapi"
 
 # Created by `pipx` on 2024-08-08 22:05:56
 export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/appimages"
@@ -248,6 +248,11 @@ export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/appimages"
 # test importing llm stuff
 source ~/.llms
 
+# function for running playbooks i.e. guest frontends
+guest() {
+  (cd ~/Projects/proxmoxmig/homelab &&
+    ansible-playbook guest.yml -l "${1:?which guest?}" "${@:2}")
+}
 
 # Added by Antigravity CLI installer
 export PATH="/home/ntsu/.local/bin:$PATH"
