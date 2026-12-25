@@ -11,6 +11,5 @@ visiblePage=pluginsPage
 visiblePlugin=equalizer#0
 
 [Window]
-height=896
 visiblePresetSheetPage=autoloadingPage
-width=1315
+width=400
