@@ -1,0 +1,12 @@
+[terminal]
+vt = 1
+
+# Text login, shown if Hyprland exits
+[default_session]
+command = "agreety --cmd /etc/greetd/hyprland-session"
+user = "greeter"
+
+# Autologin, once per boot
+[initial_session]
+command = "/etc/greetd/hyprland-session"
+user = "ntsu"

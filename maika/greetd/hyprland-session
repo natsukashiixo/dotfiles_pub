@@ -1,0 +1,3 @@
+#!/bin/sh
+export XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=Hyprland XDG_CURRENT_DESKTOP=Hyprland
+exec /usr/bin/zsh --login -c 'exec /usr/bin/start-hyprland'
